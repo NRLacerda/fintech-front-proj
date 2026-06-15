@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fluxo Dashboard</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-[#0b0f18] text-white min-h-screen font-sans">
+  <div class="flex min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-72 bg-[#151c2b] p-6 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center gap-3 bg-[#25314a] rounded-xl p-4 mb-8">
+          <div class="circle bg-blue-500">F</div>
+          <div>
+            <h1 class="text-2xl font-bold">fluxo</h1>
+            <p class="text-xs text-slate-400">financas pessoais</p>
+          </div>
+        </div>
+
+        <nav class="space-y-4">
+          <a class="nav active"><span>D</span>Dashboard</a>
+          <a class="nav"><span>G</span>Gastos</a>
+          <a class="nav"><span>O</span>Orcamento</a>
+          <a class="nav"><span>R</span>Relatorios</a>
+          <a class="nav"><span>E</span>Exportar</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3 bg-[#25314a] rounded-xl p-4">
+        <div class="circle bg-violet-600">N</div>
+        <div>
+          <p class="font-semibold text-sm">Nicolas</p>
+          <p class="text-xs text-slate-400">nicolas@email.com</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 px-10 py-7 relative">
+      <header class="flex justify-between items-start mb-10">
+        <div>
+          <h2 class="text-3xl font-bold">Dashboard</h2>
+          <p class="text-sm text-slate-400">Visao geral dos seus gastos em Junho 2025</p>
+        </div>
+
+        <button class="bg-[#25314a] text-slate-300 px-10 py-2 rounded-full text-sm">
+          Junho 2025
+        </button>
+      </header>
+
+      <!-- Metrics -->
+      <section class="grid grid-cols-4 gap-5 mb-12">
+        <div class="metric border-red-500">
+          <p>Total Gasto</p>
+          <h3>R$ 1.847,30</h3>
+          <small class="text-red-400">+12% vs mai</small>
+        </div>
+
+        <div class="metric border-orange-400">
+          <p>Orcamento Mensal</p>
+          <h3>R$ 2.500,00</h3>
+          <small>73,9% usado</small>
+        </div>
+
+        <div class="metric border-green-500">
+          <p>Saldo Disponivel</p>
+          <h3>R$ 652,70</h3>
+          <small>26,1% livre</small>
+        </div>
+
+        <div class="metric border-blue-500">
+          <p>Lancamentos</p>
+          <h3>34</h3>
+          <small>este mes</small>
+        </div>
+      </section>
+
+      <!-- Charts -->
+      <section class="grid grid-cols-[1.35fr_1fr] gap-6">
+        <div class="card">
+          <h3 class="font-bold text-lg">Gastos por Categoria</h3>
+          <p class="text-xs text-slate-400 mb-6">Junho 2025 — valores em R$</p>
+
+          <div class="space-y-6">
+            <div class="bar-row">
+              <span>Moradia</span>
+              <div class="bar"><div class="fill bg-red-500 w-[100%]"></div></div>
+              <strong>R$ 850</strong>
+            </div>
+
+            <div class="bar-row">
+              <span>Alimentacao</span>
+              <div class="bar"><div class="fill bg-green-500 w-[49%]"></div></div>
+              <strong>R$ 420</strong>
+            </div>
+
+            <div class="bar-row">
+              <span>Transporte</span>
+              <div class="bar"><div class="fill bg-blue-500 w-[27%]"></div></div>
+              <strong>R$ 230</strong>
+            </div>
+
+            <div class="bar-row">
+              <span>Saude</span>
+              <div class="bar"><div class="fill bg-violet-600 w-[21%]"></div></div>
+              <strong>R$ 180</strong>
+            </div>
+
+            <div class="bar-row">
+              <span>Lazer</span>
+              <div class="bar"><div class="fill bg-orange-400 w-[14%]"></div></div>
+              <strong>R$ 120</strong>
+            </div>
+
+            <div class="bar-row">
+              <span>Outros</span>
+              <div class="bar"><div class="fill bg-slate-500 w-[6%]"></div></div>
+              <strong>R$ 47</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card relative">
+          <h3 class="font-bold text-lg">Distribuicao %</h3>
+          <hr class="border-slate-700 my-4" />
+
+          <div class="flex justify-center my-10">
+            <div class="donut">
+              <span>100%</span>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="legend"><i class="bg-red-500"></i>Moradia <strong>46%</strong></div>
+            <div class="legend"><i class="bg-green-500"></i>Alimentacao <strong>23%</strong></div>
+            <div class="legend"><i class="bg-blue-500"></i>Transporte <strong>12%</strong></div>
+            <div class="legend"><i class="bg-violet-600"></i>Saude <strong>10%</strong></div>
+            <div class="legend"><i class="bg-orange-400"></i>Lazer <strong>6%</strong></div>
+            <div class="legend"><i class="bg-slate-500"></i>Outros <strong>3%</strong></div>
+          </div>
+
+          <div class="alert">
+            <strong>Alerta de Orcamento</strong>
+            <p>Lazer atingiu 85% do limite</p>
+            <p>Moradia atingiu 94% do limite</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="absolute bottom-3 left-1/2 -translate-x-1/2 bg-[#25314a] text-slate-400 rounded-full px-10 py-1 text-xs">
+        Tela 2 - US-02 — Resumo Mensal por Categoria
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
